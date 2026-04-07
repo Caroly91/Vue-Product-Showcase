@@ -1,25 +1,46 @@
+// Importa funciones necesarias de Vue Router
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 
+// Importa las vistas principales de la aplicación
+import HomeView from '../views/HomeView.vue'
+import ProductsView from '@/views/ProductsView.vue'
+import ProductDetailView from '@/views/ProductDetailView.vue'
+import CarritoView from '@/views/CarritoView.vue'
+import FavoritosView from '@/views/FavoritosView.vue'
+
+// Definición de rutas
 const routes = [
   {
-    path: '/',
-    name: 'home',
-    component: HomeView
+    path: '/',           // Ruta principal (inicio)
+    component: HomeView  // Renderiza el componente HomeView
   },
   {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+    path: '/products',   // Ruta del catálogo de productos
+    component: ProductsView
+  },
+  {
+    path: '/products/:id', // Ruta dinámica para ver detalle de un producto
+    component: ProductDetailView
+  },
+  {
+    path: '/carrito',    // Ruta para la vista del carrito de compras
+    name: 'Carrito',
+    component: CarritoView
+    // Alternativa: carga perezosa (lazy loading) para optimizar performance
+    // component: () => import('@/views/CarritoView.vue')
+  },
+  {
+    path: '/favoritos',  // Ruta para la vista de productos favoritos
+    name: 'Favoritos',
+    component: FavoritosView
   }
 ]
 
+// Crear instancia del router con historial web (HTML5 History API)
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
-  routes
+  history: createWebHistory(), // Permite URLs limpias sin #
+  routes                       // Lista de rutas definidas arriba
 })
 
+// Exporta el router para usarlo en main.js
 export default router
